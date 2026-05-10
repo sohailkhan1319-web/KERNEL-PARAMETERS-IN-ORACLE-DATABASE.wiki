@@ -234,3 +234,181 @@ Why is fs.file-max important?
 What happens if SHMMAX is low?
  Oracle splits SGA into multiple memory segments.
  Causes performance degradation.
+
+
+**********************************************************in normal person**********************************************************
+
+HOW TO EXPLAIN KERNEL PARAMETERS TO A NORMAL GRADUATE (VERY EASY LANGUAGE)
+
+Imagine:
+
+👉 Oracle Database = A big company office
+👉 Linux OS = Building management system
+👉 Kernel Parameters = Rules/resources given by building management
+
+If building resources are low:
+
+Employees cannot work properly
+Rooms become full
+Network becomes slow
+Work stops
+
+Same happens with Oracle.
+
+
+SIMPLE REAL-LIFE EXPLANATION
+🔸 1. fs.file-max
+EASY LANGUAGE
+
+👉 “How many files system can open at one time.”
+
+REAL EXAMPLE
+
+Like:
+
+How many notebooks a student can keep open on desk.
+
+Oracle opens:
+
+Datafiles
+Redologs
+Control files
+
+If limit is low:
+❌ Oracle cannot open more files.
+
+
+fs.aio-max-nr
+EASY LANGUAGE
+
+👉 “How many background read/write works system can do simultaneously.”
+
+REAL EXAMPLE
+
+Like:
+
+A restaurant kitchen handling many orders together.
+
+Oracle performs many disk operations together.
+
+If low:
+❌ Database becomes slow.
+
+SHMMAX
+EASY LANGUAGE
+
+👉 “Maximum size of one memory block Oracle can use.”
+
+REAL EXAMPLE
+
+Imagine:
+You need one big classroom for 100 students.
+
+But building allows only small rooms.
+
+Then students split into many rooms.
+
+❌ Communication becomes slow.
+
+Same:
+If SHMMAX is small:
+
+Oracle splits SGA
+Performance decreases
+
+
+SHMALL
+EASY LANGUAGE
+
+👉 “Total memory available for all Oracle databases together.”
+
+REAL EXAMPLE
+
+Like:
+Total water tank capacity for entire apartment.
+
+All flats share it.
+
+
+SEMAPHORES
+EASY LANGUAGE
+
+👉 “Traffic police for Oracle processes.”
+
+Oracle has:
+
+User processes
+Background processes
+
+Semaphore controls them and prevents collision/conflicts.
+
+
+SIMPLE SEMAPHORE EXAMPLE
+
+Imagine:
+100 cars at traffic signal.
+
+Traffic police controls:
+
+Which car moves
+Which waits
+
+net.core.rmem / wmem
+EASY LANGUAGE
+
+👉 “Internet upload/download speed buffer.”
+
+rmem → receiving data
+wmem → sending data
+
+REAL EXAMPLE
+
+Like:
+
+Bigger water pipe = faster water flow
+
+Same:
+
+Bigger network buffer = faster data transfer
+
+Used in:
+
+Data Guard
+RAC
+Large data movement
+
+
+limits.conf
+EASY LANGUAGE
+
+👉 “Rules for users.”
+
+Defines:
+
+How many files user can open
+How many processes user can run
+
+REAL EXAMPLE
+
+Like:
+College rules:
+
+Max students in class
+Max books issued
+
+
+SELINUX
+EASY LANGUAGE
+
+👉 “Linux security guard.”
+
+Sometimes too strict.
+
+Can block Oracle operations.
+
+So DBAs sometimes:
+
+Disable it
+Set permissive mode
+
+
