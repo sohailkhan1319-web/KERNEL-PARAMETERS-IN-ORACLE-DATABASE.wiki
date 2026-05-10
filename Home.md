@@ -200,7 +200,9 @@ SELINUX=permissive
 
 
 
-**************************************************************IMPORTANT INTERVIEW QUESTIONS**************************************************************Why are kernel parameters important for Oracle?
+********************************************* **************IMPORTANT INTERVIEW QUESTIONS************************************************************
+
+Why are kernel parameters important for Oracle?
 
 Oracle depends on:
 
